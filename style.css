@@ -358,3 +358,9 @@ a.ct:hover,.ct:hover{border-color:var(--a)}
 .hero .sub{font-size:14.5px}
 .hero .sub-cta{margin-top:10px;color:var(--fg);font-weight:600}
 @media(max-width:700px){.hero .sub{font-size:14px}}
+
+/* gros titre SHOWMIX retiré : "Portfolio SHOWMIX" devient le titre */
+.hero .sub-lead{font-size:clamp(40px,5.2vw,76px);line-height:.9;margin-bottom:6px}
+.hero .sub-lead span{color:var(--a)}
+.hero .intro-txt{max-width:56ch}
+@media(max-width:700px){.hero .sub-lead{font-size:clamp(38px,11vw,52px)}}

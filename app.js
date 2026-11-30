@@ -140,10 +140,9 @@
           <div class="br" id="vf-n"></div>
         </div>
         <div class="hero-c">
-          <h1 class="h-title">${esc(M.name.slice(0, Math.ceil(M.name.length / 2)))}<span class="v">${esc(M.name.slice(Math.ceil(M.name.length / 2)))}</span></h1>
           <div class="hero-row">
             <div class="intro-txt">
-              <p class="sub-lead">Portfolio ${esc(M.name)}</p>
+              <h1 class="sub-lead">Portfolio <span>${esc(M.name)}</span></h1>
               <p class="sub">Un espace dédié aux photographes qui collaborent avec ${esc(M.name)}. À travers leurs univers, découvrez les artistes, la scène, les coulisses et les événements sous différents regards. Chaque photographe apporte sa vision et révèle une nouvelle perspective.</p>
               <p class="sub sub-cta">Choisissez un photographe et plongez dans son univers.</p>
             </div>
