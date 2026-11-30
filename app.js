@@ -19,7 +19,7 @@
   catch (e) { app.innerHTML = `<div class="empty" style="padding-top:140px">Impossible de charger le site : ${esc(e.message)}</div>`; return; }
   if (Store.mode === "demo") document.body.insertAdjacentHTML("beforeend", `<div class="demo-banner">● MODE DÉMO</div>`);
 
-  const M = DATA.media, PH = DATA.photographers;
+  const M = DATA.media, PH = DATA.photographers.filter((p) => p.active !== false);
   PH.forEach((p) => { p.coverPhoto = p.photos.find((x) => x.id === p.cover) || p.photos[0]; p.all = p.photos.map((x) => ({ ...x, by: p })); });
   const ALL = (() => {
     const t = PH.map((p) => p.all);
@@ -106,6 +106,17 @@
       addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 6) sc.classList.add("drag"); sc.scrollLeft = sl - dx; });
       addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => sc.classList.remove("drag"), 0); });
     });
+    if (matchMedia("(hover: none)").matches) {
+      const first = root.querySelector(".hscroll");
+      let seen = false; try { seen = !!sessionStorage.getItem("smx-nudge"); } catch (e) {}
+      if (first && !seen && first.scrollWidth > first.clientWidth + 20) {
+        const ob = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; ob.disconnect();
+          try { sessionStorage.setItem("smx-nudge", "1"); } catch (e) {}
+          setTimeout(() => { first.scrollBy({ left: 70, behavior: "smooth" }); setTimeout(() => first.scrollBy({ left: -70, behavior: "smooth" }), 550); }, 400);
+        }, { threshold: .6 });
+        ob.observe(first);
+      }
+    }
     root.querySelectorAll("[data-arr]").forEach((b) => b.addEventListener("click", () => {
       const sc = b.closest(".block").querySelector(".hscroll");
       sc.scrollBy({ left: (+b.dataset.arr) * sc.clientWidth * 0.8, behavior: "smooth" });
@@ -131,8 +142,15 @@
         <div class="hero-c">
           <h1 class="h-title">${esc(M.name.slice(0, Math.ceil(M.name.length / 2)))}<span class="v">${esc(M.name.slice(Math.ceil(M.name.length / 2)))}</span></h1>
           <div class="hero-row">
-            <p class="sub"><b>${esc(M.tagline || "Le média qui capture la scène.")}</b> Concerts, backstage, artistes. Choisis un photographe et plonge dans ses séries.</p>
-            <div class="pcards">${PH.map((p) => `<a class="pcard" href="#${esc(p.id)}"><span class="th">${p.coverPhoto ? `<img src="${esc(p.coverPhoto.src)}" alt="">` : ""}</span><div><b>${esc(p.name)}</b><small>${p.photos.length} photos${p.handle ? " · " + esc(p.handle) : ""}</small></div><span class="ar">→</span></a>`).join("")}</div>
+            <div class="intro-txt">
+              <p class="sub-lead">Portfolio ${esc(M.name)}</p>
+              <p class="sub">Un espace dédié aux photographes qui collaborent avec ${esc(M.name)}. À travers leurs univers, découvrez les artistes, la scène, les coulisses et les événements sous différents regards. Chaque photographe apporte sa vision et révèle une nouvelle perspective.</p>
+              <p class="sub sub-cta">Choisissez un photographe et plongez dans son univers.</p>
+            </div>
+            <div class="pcards" data-n="${PH.length}">${PH.map((p, i) => `<a class="pcard" href="#${esc(p.id)}">
+              <span class="th">${p.coverPhoto ? `<img src="${esc(p.coverPhoto.src)}" alt="" loading="lazy">` : ""}<i>${pad(i + 1)}</i></span>
+              <span class="pc-txt"><b>${esc(p.name)}</b><small>${p.handle ? esc(p.handle) : "Photographe"}</small><em>${p.photos.length} photo${p.photos.length > 1 ? "s" : ""}</em></span>
+              <span class="ar">→</span></a>`).join("")}</div>
           </div>
         </div>
       </section>
@@ -191,6 +209,11 @@
       ${PH.length > 1 ? `<a class="next" href="#${esc(next.id)}"><small>Photographe suivant</small><div>${esc(next.name)} <span>→</span></div></a>` : ""}
       ${contactBlock()}`;
     bindStrips(app);
+    const mailTo = p.contactEmail || M.email;
+    if (mailTo || ig) {
+      mbar.innerHTML = `${mailTo ? `<a class="go" href="mailto:${esc(mailTo)}">${ICON.mail} Contacter ${esc(p.name.split(" ")[0])}</a>` : ""}${ig ? `<a class="ic" href="${esc(p.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.ig}</a>` : ""}<button class="ic" data-share="${esc(p.id)}" aria-label="Partager">↗</button>`;
+      document.body.classList.add("has-mbar");
+    }
     app.querySelectorAll("[data-goto]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(a.dataset.goto)?.scrollIntoView({ behavior: "smooth" }); }));
   }
 
@@ -225,6 +248,8 @@
       </div></section>`;
   }
 
+  const mbar = document.createElement("div"); mbar.className = "mbar"; document.body.appendChild(mbar);
+
   /* ========== LIGHTBOX ========== */
   let current = [], li = 0;
   const lb = $("#lb"), lbImg = $("#lb-img");
@@ -242,6 +267,7 @@
   }
   function openLB(i) {
     li = i; lb.classList.add("open"); document.body.style.overflow = "hidden";
+    const hint = $("#lb-hint"); if (hint) { hint.classList.toggle("gone", current.length < 2); clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.add("gone"), 2500); }
     const th = $("#lb-thumbs");
     th.innerHTML = current.length > 1 ? current.map((x, k) => `<button data-k="${k}" aria-label="Photo ${k + 1}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`).join("") : "";
     th.querySelectorAll("button").forEach((b) => b.onclick = () => { li = +b.dataset.k; showLB(); });
@@ -253,7 +279,10 @@
   $("#lb-close").onclick = closeLB;
   $("#lb-prev").onclick = (e) => { e.stopPropagation(); step(-1); };
   $("#lb-next").onclick = (e) => { e.stopPropagation(); step(1); };
-  $("#lb-stage").addEventListener("click", (e) => { if (e.target.id === "lb-stage") closeLB(); });
+  $("#lb-stage").addEventListener("click", (e) => {
+    if (e.target.id === "lb-stage") return closeLB();
+    if (e.target === lbImg && current.length > 1) { const r = lbImg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x < .35) step(-1); else if (x > .65) step(1); }
+  });
   addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
   let tx = 0, ty = 0;
   $("#lb-stage").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
@@ -265,6 +294,7 @@
   /* ========== ROUTER ========== */
   function route() {
     closeLB(); clearInterval(heroTimer); strips.length = 0;
+    mbar.innerHTML = ""; mbar.classList.remove("show"); document.body.classList.remove("has-mbar");
     const h = decodeURIComponent(location.hash.slice(1));
     const p = PH.find((x) => x.id === h);
     document.querySelectorAll(".tab,.nav-contact,.mm-list a").forEach((t) => t.classList.toggle("on", t.dataset.r === (p ? p.id : h)));
@@ -279,7 +309,7 @@
   }
   const totop = $("#totop");
   const navEl = $(".nav");
-  const onScroll = () => { totop.classList.toggle("show", scrollY > innerHeight * 1.5); navEl.classList.toggle("solid", scrollY > 40); };
+  const onScroll = () => { totop.classList.toggle("show", scrollY > innerHeight * 1.5); navEl.classList.toggle("solid", scrollY > 40); mbar.classList.toggle("show", !!mbar.innerHTML && scrollY > innerHeight * 0.5); };
   addEventListener("scroll", onScroll, { passive: true });
   totop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
   addEventListener("hashchange", route);

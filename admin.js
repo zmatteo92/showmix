@@ -84,15 +84,15 @@
       <div class="top">
         <a href="index.html" class="logo">Showmix</a>
         <div class="right">
-          <span class="badge ${S.role === "admin" ? "" : "ph"}">${S.role === "admin" ? "Admin" : esc(me ? me.name : "Photographe")}</span>
-          <a class="btn sm" href="index.html${sel && sel !== "media" && sel !== "new" ? "#" + esc(sel) : ""}" target="_blank" rel="noopener">Voir le site ↗</a>
+          <span class="badge ${S.role === "admin" ? "" : "ph"}">${S.role === "admin" ? "Admin" : esc(me ? me.name.split(" ")[0] : "Photographe")}</span>
+          <a class="btn sm" href="index.html${sel && sel !== "media" && sel !== "new" ? "#" + esc(sel) : ""}" target="_blank" rel="noopener">Site ↗</a>
           <button class="btn sm" id="out" title="Se déconnecter">Sortir</button>
         </div>
       </div>
       <div class="layout">
         ${S.role === "admin" || list.length > 1 ? `<aside class="side">
           ${S.role === "admin" ? `<h6>Média</h6><button class="tab ${sel === "media" ? "on" : ""}" data-t="media">⚙︎ Réglages du média</button><h6>Photographes</h6>` : ""}
-          ${list.map((p) => `<button class="tab ${sel === p.id ? "on" : ""}" data-t="${esc(p.id)}">${esc(p.name)} <small>${p.photos.length}</small></button>`).join("")}
+          ${list.map((p) => `<button class="tab ${sel === p.id ? "on" : ""}" data-t="${esc(p.id)}">${esc(p.name)} <small>${p.active === false ? "désactivé" : p.photos.length}</small></button>`).join("")}
           ${S.role === "admin" ? `<button class="tab add ${sel === "new" ? "on" : ""}" data-t="new">+ Ajouter un photographe</button>` : ""}
         </aside>` : ""}
         <section class="main" id="main"></section>
@@ -156,6 +156,8 @@
     main.innerHTML = `
       <h1 class="h1">${esc(p.name)}</h1>
       <p class="lead">${S.role === "admin" ? "Tu peux tout modifier." : "Ton portfolio : ajoute, renomme, réorganise."}</p>
+      ${admin ? `<div class="card status ${p.active === false ? "off" : ""}"><div><b>${p.active === false ? "⏸ Portfolio désactivé" : "● Portfolio actif"}</b><span>${p.active === false ? "Invisible sur le site, et le photographe ne peut plus rien modifier. Rien n'est supprimé." : "Visible sur le site. Le photographe peut ajouter et modifier ses photos."}</span></div>
+        <button class="btn ${p.active === false ? "pri" : "red"}" id="toggle-active" type="button">${p.active === false ? "Réactiver" : "Désactiver"}</button></div>` : ""}
       <div class="dash-stats"><div><b>${p.photos.length}</b>Photos</div><div><b>${new Set(p.photos.map((x) => x.artist).filter(Boolean)).size}</b>Artistes</div><div><b>${p.photos.filter((x) => x.featured).length}</b>À la une</div></div>
 
       <div class="card">
@@ -193,6 +195,13 @@
       try { await Store.deletePhotographer(p.id); await reload(); sel = null; toast("Photographe supprimé"); dash(); } catch (err) { toast(err.message, true); }
     };
 
+    main.insertAdjacentHTML("beforeend", `<button class="fab" id="fab" type="button">+ Photos</button>`);
+    $("#fab").onclick = () => $("#file").click();
+    if (admin) $("#toggle-active").onclick = async () => {
+      const on = p.active === false;
+      if (!on && !(await ask(`Désactiver ${p.name} ?`, "Son portfolio disparaît du site et il ne peut plus rien modifier. Tu pourras le réactiver quand tu veux, rien n'est supprimé.", "Désactiver"))) return;
+      try { await Store.updatePhotographer(p.id, { active: on }); await reload(); toast(on ? `${p.name} réactivé ✓` : `${p.name} désactivé`); dash(); } catch (err) { toast(err.message, true); }
+    };
     /* --- upload staging --- */
     let staged = [];
     const drop = $("#drop"), file = $("#file");

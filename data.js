@@ -38,7 +38,7 @@ window.SHOWMIX_SEED = {
       ]
     },
     {
-      id: "gael-shootg2", name: "Gaël", handle: "Shoot G2",
+      id: "gael-shootg2", name: "Gaël", active: false, handle: "Shoot G2",
       instagram: "https://instagram.com/", ownerEmail: "gael@showmix.fr", sort: 3,
       bio: "Shooting artistes et live. Du front row au studio.",
       photos: [

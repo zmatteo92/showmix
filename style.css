@@ -265,3 +265,96 @@ a.ct:hover,.ct:hover{border-color:var(--a)}
 
 .btn .hm{margin-left:-6px}
 .pmail{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ================= V6 — viseur sans chevauchement + mobile ================= */
+/* le viseur occupe l'espace libre AU-DESSUS du titre : il ne peut plus le recouvrir */
+.hero .vf{position:relative;inset:auto;height:auto;min-height:110px;flex:1 1 auto;margin:calc(84px + env(safe-area-inset-top)) var(--pad) clamp(14px,2.4vh,26px)}
+.hero .vf .bl{max-width:calc(100% - 110px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-c{flex:0 0 auto}
+
+@media(max-width:700px){
+  .hero{min-height:600px}
+  .hero .vf{margin-top:calc(70px + env(safe-area-inset-top));min-height:90px}
+  .hero .vf .bl{left:12px;bottom:10px;font-size:10px;max-width:calc(100% - 24px)}
+  .vf i{width:18px;height:18px}
+  .h-title{font-size:31vw;line-height:.82}
+  .hero-row{margin-top:12px;gap:14px}
+  .hero .sub{font-size:14px}
+  .pcard{padding:6px 12px 6px 6px}
+  /* séries : photos en format portrait, la suivante dépasse pour inviter à glisser */
+  .block{padding-top:46px}
+  .block-h{padding-bottom:16px}
+  .block-name{font-size:clamp(42px,13vw,64px)}
+  .film{padding:24px 0}
+  .film-lbl{height:24px;font-size:8px}
+  .hscroll{gap:8px;scroll-snap-type:x mandatory}
+  .pf,.home .pf{height:auto!important;width:76vw;min-height:0;max-height:none;aspect-ratio:4/5!important}
+  .pf img{width:100%;height:100%;object-fit:cover}
+  .pf.more{width:56vw}
+  .pf .cap{padding:26px 12px 10px}
+  .pf .cap b{font-size:20px}
+  .phead{min-height:64svh;padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:30px}
+  .phead h1{font-size:clamp(60px,18vw,110px)}
+  .stats b{font-size:36px}
+  .phead .acts .btn{height:42px;padding:0 16px;font-size:13px}
+  .next div{font-size:clamp(48px,15vw,80px)}
+  .contact-sec h2{font-size:clamp(46px,13vw,80px)}
+  /* plein écran : photo plus grande, zones de tap gauche/droite */
+  .lb-stage{padding:6px 0}
+  .lb-cap{padding:12px var(--pad) max(16px,env(safe-area-inset-bottom))}
+  .lb-hint{display:block}
+}
+.lb-hint{display:none;position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.lb-hint.gone{opacity:0}
+
+/* barre d'action fixe en bas (page photographe, mobile) */
+.mbar{display:none}
+@media(max-width:700px){
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:84;gap:8px;padding:8px;background:rgba(18,18,18,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;transform:translateY(130%);transition:transform .35s ease}
+  .mbar.show{transform:none}
+  .mbar a,.mbar button{height:44px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px}
+  .mbar .go{flex:1;background:var(--a);color:#000}
+  .mbar .ic{width:44px;flex:0 0 44px;border:1px solid var(--line);color:var(--fg)}
+  .mbar svg{width:17px;height:17px}
+  body.has-mbar .totop{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
+  body.has-mbar .ftr{padding-bottom:110px}
+}
+@media(max-width:700px){
+  .hero{height:auto;min-height:100svh}
+  .h-title{font-size:26.5vw}
+  .hero-row{flex-direction:column;align-items:stretch}
+  .hero .sub{max-width:none}
+  .pcards{max-width:none;width:100%}
+}
+
+/* ===== Intro accueil + cartes photographes (refonte) ===== */
+.hero-row{display:grid;grid-template-columns:1fr;gap:20px;align-items:end;margin-top:20px}
+@media(min-width:1100px){.hero-row{grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:40px}}
+.intro-txt{max-width:44ch}
+.sub-lead{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.1vw,30px);line-height:1;letter-spacing:.01em}
+.hero .sub{margin-top:8px;color:var(--soft);font-size:15px;line-height:1.55;max-width:none}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;flex:none}
+.pcards[data-n="1"]{grid-template-columns:minmax(0,420px)}
+.pcards[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.pcards,.pcards[data-n]{grid-template-columns:1fr;gap:8px}}
+.pcard{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border:1px solid var(--line);background:rgba(10,10,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0;transition:border-color .25s,background .25s,transform .25s}
+.pcard:hover{border-color:var(--a);background:rgba(255,77,46,.1);transform:translateY(-2px)}
+.pcard .th{position:relative;width:64px;height:64px;flex:0 0 64px;overflow:hidden;background:var(--bg2)}
+.pcard .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover .th img{transform:scale(1.08)}
+.pcard .th i{position:absolute;left:4px;top:3px;font-style:normal;font-family:var(--mono);font-size:9px;color:#fff;text-shadow:0 1px 3px #000}
+.pc-txt{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
+.pc-txt b{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-txt small,.pc-txt em{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-txt small{color:var(--soft)}
+.pc-txt em{color:var(--a2)}
+.pcard .ar{flex:0 0 auto;color:var(--a);font-size:18px;transition:transform .25s}
+.pcard:hover .ar{transform:translateX(4px)}
+@media(min-width:701px) and (max-width:900px){.pcard .th{width:48px;height:48px;flex-basis:48px}.pc-txt b{font-size:19px}.pcard{gap:10px;padding:8px 10px 8px 8px}}
+@media(max-width:700px){.pcard .th{width:56px;height:56px;flex-basis:56px}.sub-lead{font-size:24px}}
+
+@media(min-width:1100px){.hero-row{grid-template-columns:minmax(320px,460px) minmax(0,1fr)}}
+.intro-txt{max-width:52ch}
+.hero .sub{font-size:14.5px}
+.hero .sub-cta{margin-top:10px;color:var(--fg);font-weight:600}
+@media(max-width:700px){.hero .sub{font-size:14px}}
