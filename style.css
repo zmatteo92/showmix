@@ -364,3 +364,141 @@ a.ct:hover,.ct:hover{border-color:var(--a)}
 .hero .sub-lead span{color:var(--a)}
 .hero .intro-txt{max-width:56ch}
 @media(max-width:700px){.hero .sub-lead{font-size:clamp(38px,11vw,52px)}}
+
+/* =====================================================================
+   V7 — SYSTÈME VISUEL UNIFIÉ
+   1 famille de police (Barlow : Condensed pour les titres, normal pour le reste)
+   1 couleur d'accent (orange), des gris neutres, graphisme épuré
+   ===================================================================== */
+:root{
+  --bg:#0b0b0b; --bg2:#151515; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.05);
+  --fg:#f4f1ec; --soft:#b9b5ae; --mute:#7d7972;
+  --a:#ff5a1f; --a2:#7d7972;
+  --mono:"Barlow",system-ui,sans-serif; --sans:"Barlow",system-ui,sans-serif; --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+body{font-family:var(--sans)}
+/* petits libellés : même police, en capitales espacées, gris */
+.readout,.block-h .eyebrow,.block-meta,.pf .idx,.stats,.pc-txt small,.pc-txt em,.ct small,.panel-h,.prow small,.prow .n,
+.lb-top,.lb-cap p,.next small,.ftr,.mm-n,.mm-list small,.vf,.pmail,.empty,.film-lbl,.demo-banner,.series-idx a,.copy{
+  font-family:var(--sans)!important;letter-spacing:.12em}
+.readout,.block-h .eyebrow,.next small,.panel-h,.ct small{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--mute)}
+.readout span{color:var(--soft)}
+.block-meta,.pc-txt small,.pc-txt em,.prow small,.lb-cap p{font-size:12px;letter-spacing:.04em;font-weight:500;text-transform:none}
+.pc-txt em{color:var(--mute)}
+.stats{font-size:11px;font-weight:600}
+.ftr{font-size:12px;letter-spacing:.04em}
+.pmail{font-size:13px;letter-spacing:.02em}
+.series-idx a{letter-spacing:.02em;font-size:13px}
+
+/* titres : un seul style */
+.block-name,.phead h1,.next div,.contact-sec h2,.pc-txt b,.lb-cap h4,.mm-list a,.sub-lead,.pf .cap b,.stats b{font-family:var(--cond);font-weight:700;letter-spacing:-.005em}
+.hero .sub-lead span{color:var(--a)}
+
+/* boutons : orange plein ou contour neutre, coins doux */
+.btn{border-radius:99px;background:var(--a);color:#0b0b0b;font-weight:600}
+.btn:hover{background:var(--fg);color:#0b0b0b}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+
+/* bandes de photos : plus de pellicule chargée, juste les images */
+.film{background:none;padding:6px 0 0}
+.film-lbl{display:none}
+.pf{border-radius:6px;background:var(--bg2)}
+.pf .idx{top:12px;left:12px;font-size:11px;color:#fff;letter-spacing:.08em;opacity:.85}
+.pf .cap{padding:40px 16px 14px}
+.pf .cap span{font-family:var(--sans);font-size:12px;color:#d9d5ce}
+.pf.more{background:var(--bg2);color:var(--fg);border:1px solid var(--line)}
+.pf.more .big{color:var(--a)}
+.pf.more p{color:var(--soft);font-weight:500}
+.pf.more .btn{background:var(--a);color:#0b0b0b}
+
+/* accueil : viseur plus discret */
+.vf i{border-color:rgba(244,241,236,.45)!important}
+.vf .bl,.vf .br{font-size:11px;color:rgba(244,241,236,.75);letter-spacing:.1em}
+.vf .br{color:var(--a)}
+
+/* cartes photographes */
+.pcard{border-radius:10px;background:rgba(11,11,11,.55)}
+.pcard .th{border-radius:6px}
+.pcard .th i{font-family:var(--sans);font-weight:600}
+.pcard:hover{border-color:rgba(255,90,31,.6);background:rgba(255,90,31,.08)}
+
+/* page photographe */
+.phead-bg img{opacity:.4}
+.series-idx a{border-radius:99px}
+.next{background:var(--bg2);color:var(--fg);border-top:1px solid var(--line)}
+.next div span{color:var(--a)}
+.next:hover{background:#1b1b1b}
+
+/* contact */
+.ct{border-radius:12px}
+.ct .ic{background:rgba(255,90,31,.12);color:var(--a)}
+.copy{border-radius:99px;letter-spacing:.04em}
+
+/* navigation */
+.nav-in{font-family:var(--sans)}
+.tab,.nav-contact{letter-spacing:.08em;font-weight:500}
+.mm-list a.on{color:var(--a)}
+
+/* plein écran */
+.lb-top{font-size:12px;color:var(--mute)}
+.lb-cap a{color:var(--fg);border-bottom:1px solid var(--a)}
+.lb-thumbs button{border-radius:4px}
+.lb-thumbs button.on{outline-color:var(--a)}
+
+/* divers */
+.toast,.totop{background:var(--a);color:#0b0b0b}
+.mbar .go{background:var(--a);color:#0b0b0b}
+::selection{background:var(--a);color:#0b0b0b}
+
+/* =====================================================================
+   V11 — NOIR & BLANC TOTAL (style galerie)
+   Zéro couleur dans l'interface : seules les photos apportent la couleur.
+   ===================================================================== */
+:root{
+  --bg:#000; --bg2:#0d0d0d; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07);
+  --fg:#fff; --soft:#a6a6a6; --mute:#6e6e6e;
+  --a:#fff; --a2:#6e6e6e; --ink:#000;
+}
+html,body{background:var(--bg)}
+.brand em{color:var(--fg);font-weight:400;opacity:.55}
+.hero .sub-lead span,.h-title .v{color:var(--fg);-webkit-text-stroke:1.5px var(--fg);color:transparent}
+.btn,.pf.more .btn,.mbar .go{background:var(--fg);color:var(--ink);border:1px solid var(--fg);box-shadow:none}
+.btn:hover,.pf.more .btn:hover,.mbar .go:hover{background:transparent;color:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.tab::after,.nav-contact::after{background:var(--fg)}
+.pcard .ar,.next div span,.prow .ar,.pf.more .big,.vf .br,.mm-list a.on{color:var(--fg)}
+.eyebrow{color:var(--soft)}
+.vf i[class^="k"]{border-color:rgba(255,255,255,.7)!important}
+.lb-cap a{border-bottom-color:var(--fg)}
+.lb-thumbs button.on{outline-color:var(--fg)}
+.pcard{background:rgba(0,0,0,.6);border:1px solid var(--line)}
+.pcard:hover{border-color:var(--fg);background:rgba(255,255,255,.05)}
+.prow:hover{background:rgba(255,255,255,.05)}
+a.ct:hover,.ct:hover{border-color:var(--fg)}
+.ct .ic{background:var(--fg);color:var(--ink)}
+.series-idx a:hover{border-color:var(--fg);color:var(--fg)}
+.lb-nav:hover,.arr:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.toast,.totop{background:var(--fg);color:var(--ink)}
+::selection{background:var(--fg);color:var(--ink)}
+.pf.more{background:var(--bg2);border:1px solid var(--line)}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.3) 55%,#000 100%)}
+.phead::after{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 35%,#000)}
+.nav.solid{background:rgba(0,0,0,.85)}
+.demo-banner{border-color:var(--line);color:var(--mute)}
+/* V12 — accent BLEU électrique sur la base noir & blanc */
+:root{--a:#3b6cff;--a-h:#5c86ff}
+.brand em{color:var(--a);opacity:1;font-weight:inherit}
+.hero .sub-lead span,.h-title .v{-webkit-text-stroke:0;color:var(--a)}
+.btn,.pf.more .btn,.mbar .go{background:var(--a);border-color:var(--a);color:#fff}
+.btn:hover,.pf.more .btn:hover,.mbar .go:hover{background:var(--a-h);border-color:var(--a-h);color:#fff}
+.btn.ghost:hover{border-color:var(--a)}
+.tab::after,.nav-contact::after{background:var(--a)}
+.pcard .ar,.next div span,.prow .ar,.pf.more .big,.mm-list a.on{color:var(--a-h)}
+.pcard:hover,a.ct:hover,.ct:hover,.series-idx a:hover{border-color:var(--a)}
+.ct .ic{background:var(--a);color:#fff}
+.lb-thumbs button.on{outline-color:var(--a)}
+.lb-cap a{border-bottom-color:var(--a)}
+.arr:hover,.lb-nav:hover,.totop:hover{background:var(--a);border-color:var(--a);color:#fff}
+::selection{background:var(--a);color:#fff}

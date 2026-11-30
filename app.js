@@ -69,7 +69,7 @@
   });
   function contactBlock(title = "Un shooting, un concert, une collab ?") {
     return `<section class="contact-sec" id="contact-sec">
-      <div class="readout">CONTACT // <span>RÉPONSE RAPIDE</span></div>
+      <div class="readout">Contact</div>
       <h2>${esc(title)}</h2>
       <div class="contact">
         <div class="ct"><span class="ic">${ICON.mail}</span><div><small>Email</small><b><a href="mailto:${esc(M.email)}">${esc(M.email)}</a></b></div><button class="copy" data-copy="${esc(M.email)}">Copier</button></div>
@@ -86,7 +86,7 @@
       <figure class="pf" data-i="${i}" style="aspect-ratio:3/4">
         <img src="${esc(x.src)}" alt="${esc(x.artist)} — photo ${esc(x.by.name)}" loading="lazy" draggable="false">
         <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
-        <span class="idx">${pad(i + 1)}A</span>
+        <span class="idx">${pad(i + 1)}</span>
         <figcaption class="cap"><b>${esc(credit ? x.by.name : x.artist)}</b><span>${esc(credit ? x.artist : (x.place || x.by.name))}</span></figcaption>
       </figure>`).join("")}
       ${more ? `<a class="pf more" href="#${esc(more.p.id)}"><span class="big">+${more.rest}</span><p>Encore ${more.rest} photo${more.rest > 1 ? "s" : ""} de ${esc(more.p.name)}</p><span class="btn">Ouvrir →</span></a>` : ""}
@@ -189,7 +189,7 @@
     app.innerHTML = `
       <section class="phead">
         <div class="phead-bg">${p.all.slice(0, 3).map((x) => `<div><img src="${esc(x.src)}" alt=""></div>`).join("")}</div>
-        <div class="readout">PHOTOGRAPHE: <span>${pad(i + 1)}/${pad(PH.length)}</span>${p.handle ? ` // HANDLE: <span>${esc(p.handle)}</span>` : ""}</div>
+        <div class="readout">Photographe ${esc(M.name)}${p.handle ? ` · <span>${esc(p.handle)}</span>` : ""}</div>
         <h1>${esc(p.name)}</h1>
         ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
         <div class="stats"><div><b>${p.photos.length}</b>Photos</div><div><b>${keys.length}</b>Séries</div></div>
@@ -225,7 +225,7 @@
     app.innerHTML = `
       <section class="phead">
         <div class="phead-bg">${a.photos.slice(0, 3).map((x) => `<div><img src="${esc(x.src)}" alt=""></div>`).join("")}</div>
-        <div class="readout">ARTISTE // <span>${a.photos.length} PHOTOS</span></div>
+        <div class="readout">Artiste · <span>${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}</span></div>
         <h1>${esc(a.name)}</h1>
         <p class="bio">Shooté par ${Object.values(byP).map((o) => esc(o.p.name)).join(", ").replace(/, ([^,]*)$/, " et $1")}.</p>
       </section>
