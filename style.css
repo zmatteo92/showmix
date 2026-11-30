@@ -487,18 +487,18 @@ a.ct:hover,.ct:hover{border-color:var(--fg)}
 .phead::after{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 35%,#000)}
 .nav.solid{background:rgba(0,0,0,.85)}
 .demo-banner{border-color:var(--line);color:var(--mute)}
-/* V12 — accent BLEU électrique sur la base noir & blanc */
-:root{--a:#3b6cff;--a-h:#5c86ff}
+/* V12 — accent GRIS sur la base noir & blanc */
+:root{--a:#9a9a9a;--a-h:#c2c2c2;--btn:#2b2b2b;--btn-h:#3d3d3d}
 .brand em{color:var(--a);opacity:1;font-weight:inherit}
 .hero .sub-lead span,.h-title .v{-webkit-text-stroke:0;color:var(--a)}
-.btn,.pf.more .btn,.mbar .go{background:var(--a);border-color:var(--a);color:#fff}
-.btn:hover,.pf.more .btn:hover,.mbar .go:hover{background:var(--a-h);border-color:var(--a-h);color:#fff}
+.btn,.pf.more .btn,.mbar .go{background:var(--btn);border:1px solid #444;color:#fff}
+.btn:hover,.pf.more .btn:hover,.mbar .go:hover{background:var(--btn-h);border-color:#5a5a5a;color:#fff}
 .btn.ghost:hover{border-color:var(--a)}
 .tab::after,.nav-contact::after{background:var(--a)}
 .pcard .ar,.next div span,.prow .ar,.pf.more .big,.mm-list a.on{color:var(--a-h)}
 .pcard:hover,a.ct:hover,.ct:hover,.series-idx a:hover{border-color:var(--a)}
-.ct .ic{background:var(--a);color:#fff}
+.ct .ic{background:var(--btn);color:#fff}
 .lb-thumbs button.on{outline-color:var(--a)}
 .lb-cap a{border-bottom-color:var(--a)}
-.arr:hover,.lb-nav:hover,.totop:hover{background:var(--a);border-color:var(--a);color:#fff}
-::selection{background:var(--a);color:#fff}
+.arr:hover,.lb-nav:hover,.totop:hover{background:var(--btn-h);border-color:#5a5a5a;color:#fff}
+::selection{background:#5a5a5a;color:#fff}
